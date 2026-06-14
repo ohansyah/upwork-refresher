@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <h1>Upwork Refresher</h1>
+
+    <div id="blocked-banner" class="banner hidden">
+      ⚠ Paused — Upwork login or verification page detected.
+      <button id="resume-btn">Resume</button>
+    </div>
+
+    <label class="row"><input type="checkbox" id="enabled"> Enable auto-refresh</label>
+
+    <label class="row">
+      Refresh interval (minutes)
+      <input type="number" id="interval" min="0.5" step="0.5" value="2">
+      <span class="hint">Minimum 30 seconds. Low values risk rate-limiting.</span>
+    </label>
+
+    <div class="row">
+      Notification mode:
+      <label><input type="radio" name="notifyMode" value="newJobsOnly"> Only new jobs</label>
+      <label><input type="radio" name="notifyMode" value="everyRefresh"> Every refresh</label>
+    </div>
+
+    <label class="row">
+      Sound volume
+      <input type="range" id="volume" min="0" max="1" step="0.05" value="0.8">
+      <span id="volume-label">80%</span>
+    </label>
+
+    <label class="row"><input type="checkbox" id="desktopNotify"> Desktop notifications</label>
+
+    <button id="test-sound">Test Sound</button>
+
+    <div id="status">
+      <div id="last-refresh">Last refresh: —</div>
+      <div id="last-new-jobs">Last new jobs: none yet</div>
+      <div id="session-count">Session new jobs: 0</div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Upwork Job Refresher & Notifier",
+  "version": "1.0.0",
+  "description": "Auto-refreshes Upwork's Most Recent jobs feed and plays a sound when new jobs appear, so you can review and apply manually.",
+  "permissions": ["storage", "alarms", "notifications", "offscreen", "tabs", "scripting"],
+  "host_permissions": ["https://www.upwork.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.upwork.com/nx/find-work/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
